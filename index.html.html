@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İSMAİL İLETİŞİM - PANEL</title>
+
+<style>
+body{font-family:Arial;background:#eef3ff;margin:0}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.box{background:#fff;padding:20px;border-radius:16px;margin-bottom:20px}
+h2{margin:0 0 10px;color:#0f4aa1}
+input,textarea{
+width:100%;padding:12px;margin:8px 0;
+border-radius:10px;border:1px solid #ccc;font-size:16px
+}
+button{
+background:#ffcb05;border:none;padding:14px;
+width:100%;border-radius:12px;font-weight:bold;font-size:16px
+}
+.preview{
+background:#0f4aa1;color:#fff;padding:20px;
+border-radius:16px;margin-top:20px
+}
+.whatsapp{
+background:#25D366;color:#fff;
+padding:12px;border-radius:12px;margin-top:15px;
+text-align:center;font-weight:bold
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<div class="box">
+<h2>Panel</h2>
+
+<label>Mağaza Adı</label>
+<input id="magaza" value="TURKCELL İSMAİL İLETİŞİM">
+
+<label>Telefon</label>
+<input id="tel" value="05305400054">
+
+<label>WhatsApp Mesajı</label>
+<input id="mesaj" value="Merhaba mağazanızdan işlem yapmak istiyorum">
+
+<label>Instagram</label>
+<input id="insta" value="https://instagram.com">
+
+<label>Superbox Yazı</label>
+<textarea id="superbox">Altyapısız internet çözümü SUPERBOX!</textarea>
+
+<button onclick="guncelle()">Güncelle</button>
+</div>
+
+<div class="preview" id="preview">
+<h1>TURKCELL İSMAİL İLETİŞİM</h1>
+<p>Telefon: 05305400054</p>
+<p>Altyapısız internet çözümü SUPERBOX!</p>
+
+<div class="whatsapp">WhatsApp'tan Yaz</div>
+</div>
+
+</div>
+
+<script>
+function guncelle(){
+let magaza = document.getElementById("magaza").value;
+let tel = document.getElementById("tel").value;
+let mesaj = document.getElementById("mesaj").value;
+let insta = document.getElementById("insta").value;
+let superbox = document.getElementById("superbox").value;
+
+document.getElementById("preview").innerHTML = `
+<h1>${magaza}</h1>
+<p>Telefon: ${tel}</p>
+<p>${superbox}</p>
+<a href="${insta}" target="_blank" style="color:#fff">Instagram</a>
+
+<div class="whatsapp" onclick="window.open('https://wa.me/90${tel}?text=${encodeURIComponent(mesaj)}')">
+WhatsApp'tan Yaz
+</div>
+`;
+}
+</script>
+
+</body>
+</html>
